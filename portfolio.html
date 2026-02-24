@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мої роботи - RAM Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .works-section {
+            padding: 140px 0 80px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-header h1 {
+            font-size: 56px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header p {
+            font-size: 20px;
+            color: var(--text-secondary);
+            animation: fadeIn 1s ease-out 0.3s backwards;
+        }
+
+        .work-item {
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateX(-50px) scale(0.95);
+        }
+
+        .work-item.animate {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+        }
+
+        .work-item:nth-child(even) {
+            transform: translateX(50px) scale(0.95);
+        }
+
+        .work-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(0, 255, 135, 0.3);
+            border-color: var(--primary-color);
+            background: rgba(26, 26, 46, 0.9);
+        }
+
+        .work-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .work-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .work-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            transition: all 0.4s;
+            animation: iconPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 135, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 20px 10px rgba(0, 255, 135, 0);
+            }
+        }
+
+        .work-item:hover .work-icon {
+            transform: rotate(360deg) scale(1.2);
+            box-shadow: 0 10px 40px rgba(0, 255, 135, 0.6);
+        }
+
+        .work-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .meta-badge {
+            background: rgba(0, 255, 135, 0.1);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid rgba(0, 255, 135, 0.2);
+        }
+
+        .work-description {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .pdf-viewer-container {
+            background: #1a1a2e;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 255, 135, 0.2);
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .pdf-viewer {
+            width: 100%;
+            height: 700px;
+            border: none;
+            display: block;
+        }
+
+        .viewer-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(10, 10, 15, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .viewer-info {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .viewer-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .viewer-btn {
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .viewer-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 255, 135, 0.4);
+        }
+
+        .toggle-viewer-btn {
+            background: rgba(0, 255, 135, 0.1);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .toggle-viewer-btn:hover {
+            background: var(--primary-color);
+            color: var(--dark-bg);
+            transform: translateY(-2px);
+        }
+
+        .pdf-viewer-container.collapsed {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .work-title {
+                font-size: 24px;
+            }
+
+            .pdf-viewer {
+                height: 500px;
+            }
+
+            .work-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+            }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .stat-card {
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: scale(0.8) translateY(20px);
+        }
+
+        .stat-card.animate {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 255, 135, 0.3);
+            border-color: var(--primary-color);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навігація -->
+    <nav class="navbar glass-effect">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">RAM<span class="highlight">Store</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="types.html">Типи RAM</a></li>
+                <li><a href="guide.html">Гід покупця</a></li>
+                <li><a href="portfolio.html" class="active">Мої роботи</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+            <div class="cart-icon-wrapper">
+                <a href="cart.html" class="cart-icon glass-effect">
+                    🛒 
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+            <button class="mobile-toggle" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Роботи -->
+    <section class="works-section">
+        <div class="container">
+            <div class="page-header">
+                <h1>📚 Мої роботи</h1>
+                <p>Освітні матеріали про оперативну пам'ять ПК</p>
+            </div>
+
+            <!-- Статистика -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Документи</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Типи робіт</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100</div>
+                    <div class="stat-label">% Якості</div>
+                </div>
+            </div>
+
+            <!-- Робота 1: Бюлетень -->
+            <div class="work-item">
+                <div class="work-header">
+                    <div class="work-title">
+                        <div class="work-icon">📰</div>
+                        <span>Бюлетень про оперативну пам'ять ПК</span>
+                    </div>
+                    <div class="work-meta">
+                        <span class="meta-badge">PDF</span>
+                        <span class="meta-badge">Бюлетень</span>
+                        <span class="meta-badge">Освіта</span>
+                    </div>
+                </div>
+                <p class="work-description">
+                    Інформаційний бюлетень з детальним описом оперативної пам'яті, її ролі в системі та типів RAM. 
+                    Включає поради щодо вибору, сумісності з материнською платою та майбутні технології.
+                </p>
+                
+                <button class="toggle-viewer-btn" onclick="toggleViewer('viewer1')">
+                    📖 Показати/Сховати PDF
+                </button>
+
+                <div class="pdf-viewer-container" id="viewer1">
+                    <iframe 
+                        src="work/work1.pdf" 
+                        class="pdf-viewer"
+                        title="Бюлетень про RAM">
+                    </iframe>
+                    <div class="viewer-controls">
+                        <div class="viewer-info">💡 Використовуйте прокрутку для перегляду всіх сторінок</div>
+                        <div class="viewer-buttons">
+                            <a href="work/work1.pdf" target="_blank" class="viewer-btn">
+                                🔗 Відкрити в новій вкладці
+                            </a>
+                            <a href="work/work1.pdf" download class="viewer-btn">
+                                ⬇️ Завантажити
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Робота 2: Інфографіка -->
+            <div class="work-item">
+                <div class="work-header">
+                    <div class="work-title">
+                        <div class="work-icon">📋</div>
+                        <span>Як працює оперативна пам'ять у ПК</span>
+                    </div>
+                    <div class="work-meta">
+                        <span class="meta-badge">PDF</span>
+                        <span class="meta-badge">Інфографіка</span>
+                        <span class="meta-badge">Навчання</span>
+                    </div>
+                </div>
+                <p class="work-description">
+                    Освітня інфографіка про призначення RAM, взаємодію компонентів (CPU, RAM, SSD), 
+                    види пам'яті (DDR3-DDR5) та практичні поради для апгрейду системи.
+                </p>
+                
+                <button class="toggle-viewer-btn" onclick="toggleViewer('viewer2')">
+                    📖 Показати/Сховати PDF
+                </button>
+
+                <div class="pdf-viewer-container" id="viewer2">
+                    <iframe 
+                        src="work/work2.pdf" 
+                        class="pdf-viewer"
+                        title="Інфографіка RAM">
+                    </iframe>
+                    <div class="viewer-controls">
+                        <div class="viewer-info">💡 Інфографіка створена у Вищому професійному училищі №1</div>
+                        <div class="viewer-buttons">
+                            <a href="work/work2.pdf" target="_blank" class="viewer-btn">
+                                🔗 Відкрити в новій вкладці
+                            </a>
+                            <a href="work/work2.pdf" download class="viewer-btn">
+                                ⬇️ Завантажити
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Робота 3: Презентація -->
+            <div class="work-item">
+                <div class="work-header">
+                    <div class="work-title">
+                        <div class="work-icon">📊</div>
+                        <span>Історія оперативної пам'яті ПК</span>
+                    </div>
+                    <div class="work-meta">
+                        <span class="meta-badge">PDF</span>
+                        <span class="meta-badge">Презентація</span>
+                        <span class="meta-badge">Історія</span>
+                    </div>
+                </div>
+                <p class="work-description">
+                    Презентація про еволюцію RAM від ламп 1940-х до сучасних DDR5. 
+                    Історичний огляд технологічного прогресу: ENIAC, Intel 1103, SDRAM, DDR та майбутні технології.
+                </p>
+                
+                <button class="toggle-viewer-btn" onclick="toggleViewer('viewer3')">
+                    📖 Показати/Сховати PDF
+                </button>
+
+                <div class="pdf-viewer-container" id="viewer3">
+                    <iframe 
+                        src="work/work3.pdf" 
+                        class="pdf-viewer"
+                        title="Історія RAM">
+                    </iframe>
+                    <div class="viewer-controls">
+                        <div class="viewer-info"></div>
+                        <div class="viewer-buttons">
+                            <a href="work/work3.pdf" target="_blank" class="viewer-btn">
+                                🔗 Відкрити в новій вкладці
+                            </a>
+                            <a href="work/work3.pdf" download class="viewer-btn">
+                                ⬇️ Завантажити
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Робота 4: Відео -->
+            <div class="work-item">
+                <div class="work-header">
+                    <div class="work-title">
+                        <div class="work-icon">🎥</div>
+                        <span>Відео про оперативну пам'ять</span>
+                    </div>
+                    <div class="work-meta">
+                        <span class="meta-badge">MP4</span>
+                        <span class="meta-badge">Відео</span>
+                        <span class="meta-badge">Демонстрація</span>
+                    </div>
+                </div>
+                <p class="work-description">
+                    Відеоматеріал про оперативну пам'ять, її роль у комп'ютері та практичне застосування. 
+                    Демонстрація роботи та принципів функціонування RAM.
+                </p>
+                
+                <button class="toggle-viewer-btn" onclick="toggleViewer('viewer4')">
+                    🎬 Показати/Сховати відео
+                </button>
+
+                <div class="pdf-viewer-container" id="viewer4">
+                    <video 
+                        class="pdf-viewer" 
+                        controls 
+                        style="height: 600px; background: #000;"
+                        preload="metadata">
+                        <source src="work/work4.mp4" type="video/mp4">
+                        Ваш браузер не підтримує відтворення відео.
+                    </video>
+                    <div class="viewer-controls">
+                        <div class="viewer-info">🎬 Використовуйте елементи керування для відтворення відео</div>
+                        <div class="viewer-buttons">
+                            <a href="work/work4.mp4" target="_blank" class="viewer-btn">
+                                🔗 Відкрити в новій вкладці
+                            </a>
+                            <a href="work/work4.mp4" download class="viewer-btn">
+                                ⬇️ Завантажити
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Мультик: YouTube відео -->
+            <div class="work-item">
+                <div class="work-header">
+                    <div class="work-title">
+                        <div class="work-icon">🎬</div>
+                        <span>Мультик</span>
+                    </div>
+                    <div class="work-meta">
+                        <span class="meta-badge">YouTube</span>
+                        <span class="meta-badge">Відео</span>
+                        <span class="meta-badge">Анімація</span>
+                    </div>
+                </div>
+                <p class="work-description">
+                    Відео-мультик про оперативну пам'ять. Дивіться повне відео нижче.
+                </p>
+
+                <div style="border-radius: 15px; overflow: hidden; border: 2px solid rgba(0, 255, 135, 0.2); background: #000; margin-bottom: 20px;">
+                    <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+                        <iframe
+                            src="https://www.youtube.com/embed/ubVvl-SX93s"
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
+                            title="Мультик"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="viewer-controls">
+                        <div class="viewer-info">🎬 Натисніть ▶ для перегляду відео</div>
+                        <div class="viewer-buttons">
+                            <a href="https://youtu.be/ubVvl-SX93s" target="_blank" class="viewer-btn">
+                                🔗 Відкрити на YouTube
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Скріншоти з мультика -->
+                <div style="margin-top: 28px;">
+                    <p style="font-size: 15px; color: #aaa; margin-bottom: 16px; line-height: 1.6;">
+                        🎬 <strong style="color:#00ff87;">Про що цей мультик?</strong> — Анімаційний ролик про професію деревообробника.
+                        Відео починається з показу ВПУ №1 м. Рівне, далі розповідає про роботу майстра та учня у майстерні,
+                        а також показує реальну будівельну роботу. Створено за допомогою ШІ! 🪵
+                    </p>
+                    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+                        <div style="border-radius:12px; overflow:hidden; border:2px solid rgba(0,255,135,0.25); background:#111;">
+                            <img src="img/mulyk_1.jpg" alt="Скріншот мультика 1" style="width:100%; display:block; object-fit:cover;">
+                            <p style="margin:0; padding:8px 10px; font-size:13px; color:#aaa; text-align:center;">Будівля ВПУ №1 м. Рівне — місце навчання 🏫</p>
+                        </div>
+                        <div style="border-radius:12px; overflow:hidden; border:2px solid rgba(0,255,135,0.25); background:#111;">
+                            <img src="img/mulyk_2.jpg" alt="Скріншот мультика 2" style="width:100%; display:block; object-fit:cover;">
+                            <p style="margin:0; padding:8px 10px; font-size:13px; color:#aaa; text-align:center;">Майстер навчає учня — «Деревообробник: професія з майбутнім!» 🪚</p>
+                        </div>
+                        <div style="border-radius:12px; overflow:hidden; border:2px solid rgba(0,255,135,0.25); background:#111;">
+                            <img src="img/mulyk_3.jpg" alt="Скріншот мультика 3" style="width:100%; display:block; object-fit:cover;">
+                            <p style="margin:0; padding:8px 10px; font-size:13px; color:#aaa; text-align:center;">Будівельники на риштуванні — реальна робота деревообробника 👷</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" style="padding: 80px 0;">
+        <div class="container">
+            <div class="cta-content glass-effect">
+                <h2>💡 Зацікавилися RAM?</h2>
+                <p>Переглянете наш каталог з найкращими пропозиціями оперативної пам'яті</p>
+                <a href="catalog.html" class="btn btn-primary">Перейти до каталогу</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>RAM Store</h4>
+                    <p>Ваш надійний партнер у світі оперативної пам'яті.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="social-link glass-effect" aria-label="Facebook">FB</a>
+                        <a href="https://instagram.com" target="_blank" class="social-link glass-effect" aria-label="Instagram">IG</a>
+                        <a href="https://twitter.com" target="_blank" class="social-link glass-effect" aria-label="Twitter">TW</a>
+                        <a href="https://youtube.com" target="_blank" class="social-link glass-effect" aria-label="YouTube">YT</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Навігація</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="types.html">Типи RAM</a></li>
+                        <li><a href="guide.html">Гід покупця</a></li>
+                        <li><a href="portfolio.html">Мої роботи</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Автор</h4>
+                    <ul class="footer-links">
+                        <li>👨‍💻 Антонюк Олександр</li>
+                        <li>🎓 Вище професійне училище №1</li>
+                        <li>📚 Освітні матеріали</li>
+                        <li>💻 Комп'ютерні технології</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакти</h4>
+                    <ul class="footer-links">
+                        <li>📞 +380 (68) 877-09-43</li>
+                        <li>📧 rbknoq@gmail.com</li>
+                        <li>📍 м. Київ, Україна</li>
+                        <li>🕐 Пн-Пт: 9:00 - 17:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RAM Store. Всі права захищені. | Автор: Антонюк Олександр</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        // Функція для toggle PDF viewer
+        function toggleViewer(viewerId) {
+            const viewer = document.getElementById(viewerId);
+            viewer.classList.toggle('collapsed');
+        }
+
+        // Анімація появи елементів
+        document.addEventListener('DOMContentLoaded', () => {
+            const workItems = document.querySelectorAll('.work-item');
+            const statCards = document.querySelectorAll('.stat-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('animate');
+                        }, index * 200);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            workItems.forEach(item => observer.observe(item));
+            statCards.forEach((card, index) => {
+                card.style.transitionDelay = `${index * 0.1}s`;
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

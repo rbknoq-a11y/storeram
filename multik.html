@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мультик - RAM Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .video-hero {
+            min-height: 50vh;
+            padding: 140px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at center top, rgba(0, 255, 135, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .multik-section {
+            padding: 40px 0 100px;
+        }
+
+        .video-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .video-card {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(0, 255, 135, 0.15);
+            box-shadow: 
+                0 0 60px rgba(0, 255, 135, 0.08),
+                0 30px 60px rgba(0,0,0,0.5);
+            transition: box-shadow 0.4s ease, transform 0.4s ease;
+        }
+
+        .video-card:hover {
+            box-shadow: 
+                0 0 80px rgba(0, 255, 135, 0.18),
+                0 40px 80px rgba(0,0,0,0.6);
+            transform: translateY(-4px);
+        }
+
+        .video-glow-border {
+            position: absolute;
+            inset: -1px;
+            border-radius: 21px;
+            background: linear-gradient(135deg, rgba(0,255,135,0.4), rgba(12,207,255,0.2), transparent, rgba(0,255,135,0.2));
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .video-player {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: block;
+            border-radius: 19px;
+            aspect-ratio: 16 / 9;
+            background: #000;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border-radius: 19px;
+            outline: none;
+        }
+
+        .video-info {
+            max-width: 960px;
+            margin: 30px auto 0;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .video-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,255,135,0.1);
+            border: 1px solid rgba(0,255,135,0.3);
+            border-radius: 50px;
+            padding: 8px 20px;
+            color: var(--primary-color);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .video-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            animation: pulse-dot 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.7); }
+        }
+
+        .video-title-block {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .video-title-block h3 {
+            font-size: 20px;
+            color: var(--text-color);
+            margin-bottom: 4px;
+        }
+
+        .video-title-block p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* Decorative scanlines */
+        .video-scanlines {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0,0,0,0.03) 2px,
+                rgba(0,0,0,0.03) 4px
+            );
+            pointer-events: none;
+            border-radius: 19px;
+            z-index: 2;
+            opacity: 0.5;
+        }
+
+        /* Animated corner accents */
+        .corner-accent {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .corner-accent.tl { top: 10px; left: 10px; border-top: 2px solid var(--primary-color); border-left: 2px solid var(--primary-color); border-radius: 4px 0 0 0; }
+        .corner-accent.tr { top: 10px; right: 10px; border-top: 2px solid var(--primary-color); border-right: 2px solid var(--primary-color); border-radius: 0 4px 0 0; }
+        .corner-accent.bl { bottom: 10px; left: 10px; border-bottom: 2px solid var(--primary-color); border-left: 2px solid var(--primary-color); border-radius: 0 0 0 4px; }
+        .corner-accent.br { bottom: 10px; right: 10px; border-bottom: 2px solid var(--primary-color); border-right: 2px solid var(--primary-color); border-radius: 0 0 4px 0; }
+
+        .no-video-msg {
+            text-align: center;
+            padding: 80px 20px;
+            color: rgba(255,255,255,0.3);
+            font-size: 18px;
+        }
+
+        .no-video-msg .icon { font-size: 60px; margin-bottom: 20px; display: block; }
+
+        @media (max-width: 768px) {
+            .video-info { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навігація -->
+    <nav class="navbar glass-effect">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">RAM<span class="highlight">Store</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="types.html">Типи RAM</a></li>
+                <li><a href="guide.html">Гід покупця</a></li>
+                <li><a href="portfolio.html">Мої роботи</a></li>
+                <li><a href="multik.html" class="active">Мультик</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+            <div class="cart-icon-wrapper">
+                <a href="cart.html" class="cart-icon glass-effect">
+                    🛒
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+            <button class="mobile-toggle" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="video-hero">
+        <div class="container">
+            <div class="hero-content" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <h1 class="hero-title" style="font-size: 48px;">
+                    <span class="title-line highlight-text">🎬 Мультик</span>
+                </h1>
+                <p class="hero-subtitle">Спеціальний відео-контент від RAM Store</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="multik-section">
+        <div class="video-wrapper">
+
+            <div class="video-card glass-effect">
+                <div class="video-glow-border"></div>
+                <div class="corner-accent tl"></div>
+                <div class="corner-accent tr"></div>
+                <div class="corner-accent bl"></div>
+                <div class="corner-accent br"></div>
+
+                <div class="video-player">
+                    <video controls preload="metadata" poster="">
+                        <source src="work/work5.mp4" type="video/mp4">
+                        <source src="work/work5.webm" type="video/webm">
+                        <div class="no-video-msg">
+                            <span class="icon">🎬</span>
+                            Ваш браузер не підтримує відтворення відео.
+                            <br>Будь ласка, оновіть браузер.
+                        </div>
+                    </video>
+                    <div class="video-scanlines"></div>
+                </div>
+            </div>
+
+            <div class="video-info">
+                <div class="video-badge">
+                    <span class="dot"></span>
+                    RAM Store Original
+                </div>
+                <div class="video-title-block">
+                    <h3>Мультик від RAM Store</h3>
+                    <p>Відеоматеріал · work5.mp4</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>RAM Store</h4>
+                    <p>Ваш надійний партнер у світі оперативної пам'яті. Працюємо для вашої продуктивності.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="social-link glass-effect" aria-label="Facebook">FB</a>
+                        <a href="https://instagram.com" target="_blank" class="social-link glass-effect" aria-label="Instagram">IG</a>
+                        <a href="https://twitter.com" target="_blank" class="social-link glass-effect" aria-label="Twitter">TW</a>
+                        <a href="https://youtube.com" target="_blank" class="social-link glass-effect" aria-label="YouTube">YT</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Навігація</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="types.html">Типи RAM</a></li>
+                        <li><a href="guide.html">Гід покупця</a></li>
+                        <li><a href="multik.html">Мультик</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Інформація</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Про нас</a></li>
+                        <li><a href="delivery.html">Доставка</a></li>
+                        <li><a href="payment.html">Оплата</a></li>
+                        <li><a href="#">Політика конфіденційності</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакти</h4>
+                    <ul class="footer-links">
+                        <li>📞 +380 (68) 877-09-43</li>
+                        <li>📧 rbknoq@gmail.com</li>
+                        <li>📍 м. Київ, Україна</li>
+                        <li>🕐 Пн-Пт: 9:00 - 17:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RAM Store. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/cart.js"></script>
+
+    <!-- Оновлюємо transition links щоб включити multik.html -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const extraLinks = document.querySelectorAll('a[href="multik.html"]');
+            const pageTransition = document.querySelector('.page-transition');
+            if (pageTransition) {
+                extraLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        pageTransition.classList.add('active');
+                        setTimeout(() => { window.location.href = 'multik.html'; }, 500);
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

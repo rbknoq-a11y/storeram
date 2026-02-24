@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти - RAM Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar glass-effect">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">RAM<span class="highlight">Store</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="types.html">Типи RAM</a></li>
+                <li><a href="guide.html">Гід покупця</a></li>
+                <li><a href="portfolio.html">Мої роботи</a></li>
+                <li><a href="contact.html" class="active">Контакти</a></li>
+            </ul>
+            <div class="cart-icon-wrapper">
+                <a href="cart.html" class="cart-icon glass-effect">
+                    🛒 
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+            <button class="mobile-toggle" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero" style="min-height: 50vh; padding: 140px 0 60px;">
+        <div class="container">
+            <div class="hero-content" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <h1 class="hero-title" style="font-size: 48px;">
+                    <span class="title-line highlight-text">Контакти</span>
+                </h1>
+                <p class="hero-subtitle">Зв'яжіться з нами будь-яким зручним способом</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 60px 0 100px;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-bottom: 80px;">
+                <div class="glass-effect" style="padding: 40px; border-radius: 20px; text-align: center;">
+                    <div style="font-size: 48px; margin-bottom: 20px;">📞</div>
+                    <h3 style="margin-bottom: 15px; color: var(--primary-color);">Телефон</h3>
+                    <p style="color: var(--text-secondary);">+380 (68) 877-09-43</p>
+                    <p style="color: var(--text-secondary);">Пн-Пт: 9:00 - 17:00</p>
+                </div>
+
+                <div class="glass-effect" style="padding: 40px; border-radius: 20px; text-align: center;">
+                    <div style="font-size: 48px; margin-bottom: 20px;">📧</div>
+                    <h3 style="margin-bottom: 15px; color: var(--secondary-color);">Email</h3>
+                    <p style="color: var(--text-secondary);">rbknoq@gmail.com</p>
+                </div>
+
+                <div class="glass-effect" style="padding: 40px; border-radius: 20px; text-align: center;">
+                    <div style="font-size: 48px; margin-bottom: 20px;">📍</div>
+                    <h3 style="margin-bottom: 15px; color: var(--accent-color);">Адреса</h3>
+                    <p style="color: var(--text-secondary);">м. Київ, Україна</p>
+                    <p style="color: var(--text-secondary);">вул. Технологічна, 1</p>
+                </div>
+            </div>
+
+            <div class="glass-effect" style="padding: 60px; border-radius: 30px; max-width: 800px; margin: 0 auto;">
+                <h2 style="text-align: center; margin-bottom: 40px; font-size: 32px;">Напишіть нам</h2>
+                <form style="display: grid; gap: 20px;">
+                    <div>
+                        <input type="text" placeholder="Ваше ім'я *" required
+                            style="width: 100%; padding: 15px 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: var(--text-color); font-size: 16px;">
+                    </div>
+                    <div>
+                        <input type="email" placeholder="Email *" required
+                            style="width: 100%; padding: 15px 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: var(--text-color); font-size: 16px;">
+                    </div>
+                    <div>
+                        <input type="tel" placeholder="Телефон"
+                            style="width: 100%; padding: 15px 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: var(--text-color); font-size: 16px;">
+                    </div>
+                    <div>
+                        <textarea placeholder="Ваше повідомлення *" rows="5" required
+                            style="width: 100%; padding: 15px 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: var(--text-color); font-size: 16px; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Відправити повідомлення</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>RAM Store</h4>
+                    <p>Ваш надійний партнер у світі оперативної пам'яті.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="social-link glass-effect" aria-label="Facebook">FB</a>
+                        <a href="https://instagram.com" target="_blank" class="social-link glass-effect" aria-label="Instagram">IG</a>
+                        <a href="https://twitter.com" target="_blank" class="social-link glass-effect" aria-label="Twitter">TW</a>
+                        <a href="https://youtube.com" target="_blank" class="social-link glass-effect" aria-label="YouTube">YT</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Навігація</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="types.html">Типи RAM</a></li>
+                        <li><a href="guide.html">Гід покупця</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакти</h4>
+                    <ul class="footer-links">
+                        <li>📞 +380 (68) 877-09-43</li>
+                        <li>📧 rbknoq@gmail.com</li>
+                        <li>📍 м. Київ, Україна</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RAM Store. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>
